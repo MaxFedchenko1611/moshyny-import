@@ -747,7 +747,7 @@ ul, ol { list-style: none; }
   .adv__num { padding-top: 6px; }
 
   .steps { grid-template-columns: 1fr; }
-  .step { padding: 26px 0 28px; border-right: none; border-left: none; border-bottom: 1px solid var(--line); }
+  .step { padding: 26px 0 28px 20px; border-right: none; border-left: none; border-bottom: 1px solid var(--line); }
   .step:nth-child(3) { border-bottom: 1px solid var(--line); }
   .step:nth-child(4) { border-left: none; }
   .step__num { margin-bottom: 14px; font-size: 40px; }
