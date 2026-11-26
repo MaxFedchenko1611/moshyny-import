@@ -746,8 +746,8 @@ ul, ol { list-style: none; }
   .adv__text { grid-column: 2; font-size: 15px; }
   .adv__num { padding-top: 6px; }
 
-  .steps { grid-template-columns: 1fr; }
-  .step { padding: 26px 0 28px 20px; border-right: none; border-left: none; border-bottom: 1px solid var(--line); }
+  .steps { grid-template-columns: 1fr; border-left: none; }
+  .step { padding: 26px 0 28px; border-right: none; border-left: none; border-bottom: 1px solid var(--line); }
   .step:nth-child(3) { border-bottom: 1px solid var(--line); }
   .step:nth-child(4) { border-left: none; }
   .step__num { margin-bottom: 14px; font-size: 40px; }
@@ -763,6 +763,17 @@ ul, ol { list-style: none; }
 
   .footer__nav { gap: 14px 22px; }
   .footer__bottom { flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+
+  /* mobile: no scroll-reveal — everything is visible immediately */
+  .rv, .rv.is-in, .title .line > span {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .footer__giant span {
+    transform: translateY(24%) !important;
+    transition: none !important;
+  }
 }
 
 @media (max-width: 560px) {
