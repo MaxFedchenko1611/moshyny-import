@@ -5,6 +5,7 @@
   'use strict';
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var isMobile = function () { return window.matchMedia('(max-width: 860px)').matches; };
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
   var lerp = function (a, b, t) { return a + (b - a) * t; };
 
@@ -46,7 +47,8 @@
 
   /* ---------- Scroll reveal ---------- */
   var revealEls = document.querySelectorAll('.rv, .title, .footer__giant');
-  if ('IntersectionObserver' in window && !reduceMotion) {
+  function revealAll() { revealEls.forEach(function (el) { el.classList.add('is-in'); }); }
+  if ('IntersectionObserver' in window && !reduceMotion && !isMobile()) {
     var revealIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
@@ -56,8 +58,11 @@
     }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
     revealEls.forEach(function (el) { revealIO.observe(el); });
   } else {
-    revealEls.forEach(function (el) { el.classList.add('is-in'); });
+    revealAll();
   }
+  window.addEventListener('resize', function () {
+    if (isMobile()) revealAll();
+  });
 
   /* ---------- Animated counters ---------- */
   var counters = document.querySelectorAll('[data-count]');
@@ -74,7 +79,7 @@
     }
     requestAnimationFrame(tick);
   }
-  if ('IntersectionObserver' in window && !reduceMotion) {
+  if ('IntersectionObserver' in window && !reduceMotion && !isMobile()) {
     var countIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
